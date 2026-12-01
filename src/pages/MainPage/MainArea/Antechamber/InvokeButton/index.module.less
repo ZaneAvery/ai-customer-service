@@ -1,0 +1,65 @@
+.wrapper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  color: #567598;
+  background: linear-gradient(145deg, #ffffffbd, #dce8f58c 55%, #e4dcf6a1);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 2px 3px #ffffffed, inset 0 -2px 5px #b1bed638, 0 10px 28px #809acb30,
+    0 0 0 6px #ffffff33;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  &:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: inset 0 2px 3px white, 0 14px 32px #809acb45, 0 0 0 9px #ffffff4d;
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+  &:focus-visible {
+    outline: 2px solid #748eb9;
+    outline-offset: 8px;
+  }
+  &:disabled {
+    cursor: wait;
+  }
+}
+.inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffffffa6, transparent 70%);
+}
+.microphone {
+  width: 33px;
+  height: 33px;
+}
+.spinner {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #8296b633;
+  border-top-color: #607da7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 3s;
+  }
+}
